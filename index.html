@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="my" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Link Computer Training Center | လုံးခင်း၊ ဖားကန့်မြို့</title>
+  <meta name="description" content="Link Computer Training Center - ဖားကန့်မြို့၊ လုံးခင်းရှိ ခေတ်မီကွန်ပျူတာ၊ Graphic Design၊ Coding သင်တန်းများနှင့် Digital ဝန်ဆောင်မှုများ။" />
+
+  <!-- Google Fonts: Space Grotesk, Inter, and Noto Sans Myanmar for crisp Unicode rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', '"Noto Sans Myanmar"', 'sans-serif'],
+            sans: ['"Inter"', '"Noto Sans Myanmar"', 'sans-serif'],
+          },
+          colors: {
+            space: '#07090E',
+            spaceLight: '#0D121E',
+            brandPink: '#F2296B',
+            brandCyan: '#00F0FF',
+          },
+          animation: {
+            'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Tech Scrollbar & Grid Patterns */
+    body {
+      background-color: #07090E;
+      color: #F3F4F6;
+      font-family: 'Inter', 'Noto Sans Myanmar', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    /* Animated Subtle Cyber Grid Background */
+    .tech-grid {
+      background-size: 44px 44px;
+      background-image: 
+        linear-gradient(to right, rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(242, 41, 107, 0.05) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse at center, black 45%, transparent 85%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 45%, transparent 85%);
+    }
+
+    /* Glassmorphic Card Styling */
+    .glass-card {
+      background: rgba(15, 20, 32, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(0, 240, 255, 0.45);
+      box-shadow: 0 12px 35px -10px rgba(0, 240, 255, 0.18), 0 0 20px -5px rgba(242, 41, 107, 0.15);
+      transform: translateY(-4px);
+    }
+
+    .glass-card-pink:hover {
+      border-color: rgba(242, 41, 107, 0.55);
+      box-shadow: 0 12px 35px -10px rgba(242, 41, 107, 0.24);
+      transform: translateY(-4px);
+    }
+
+    /* Neon Glow Utilities */
+    .glow-pink {
+      box-shadow: 0 0 24px rgba(242, 41, 107, 0.4);
+    }
+    .glow-cyan {
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.35);
+    }
+
+    /* Smooth Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #07090E;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #F2296B;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brandPink selection:text-white">
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+    <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#0F1626]/95 border border-brandCyan/50 shadow-2xl backdrop-blur-md text-sm text-white">
+      <span class="flex h-6 w-6 items-center justify-center rounded-full bg-brandCyan/20 text-brandCyan">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      </span>
+      <span id="toast-message">ဖုန်းနံပါတ် 09-266480825 ကို Copy ကူးပြီးပါပြီ</span>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY GLASSMORPHIC NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 w-full bg-[#07090E]/80 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Logo & Name -->
+        <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+          <div class="relative flex items-center justify-center w-11 h-11 rounded-xl bg-white/[0.04] border border-brandPink/40 group-hover:border-brandPink group-hover:shadow-[0_0_20px_rgba(242,41,107,0.45)] transition-all duration-300">
+            <!-- Geometric Chain-Link Brand Emblem (#F2296B) -->
+            <svg class="w-7 h-7" viewBox="0 0 120 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Link Computer Training Center Logo">
+              <path d="M12 6H48L54 14L48 22H22V42H48L54 50L48 58H12L4 48V16L12 6Z" fill="#F2296B"/>
+              <path d="M108 6H72L66 14L72 22H98V42H72L66 50L72 58H108L116 48V16L108 6Z" fill="#F2296B"/>
+              <path d="M38 28H82L86 32L82 36H38L34 32L38 28Z" fill="#F2296B"/>
+            </svg>
+          </div>
+          <div>
+            <span class="block font-display font-bold text-base sm:text-lg tracking-tight text-white leading-none">
+              LINK <span class="text-brandPink">COMPUTER</span>
+            </span>
+            <span class="block text-[11px] font-medium tracking-widest uppercase text-brandCyan/90 mt-1">
+              Training Center
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-gray-300">
+          <a href="#home" class="hover:text-brandCyan transition-colors">Home</a>
+          <a href="#courses" onclick="filterCourses('adult')" class="hover:text-brandCyan transition-colors">Adult Courses</a>
+          <a href="#courses" onclick="filterCourses('kids')" class="hover:text-brandPink transition-colors">Kids Courses</a>
+          <a href="#services" class="hover:text-brandCyan transition-colors">Services</a>
+          <a href="#contact" class="hover:text-brandCyan transition-colors">Contact</a>
+        </nav>
+
+        <!-- Desktop CTA & Mobile Menu Toggle -->
+        <div class="flex items-center gap-3">
+          <button onclick="copyPhone()" title="Copy Phone Number" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-gray-200 transition-all">
+            <svg class="w-3.5 h-3.5 text-brandCyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            <span>09-266480825</span>
+          </button>
+
+          <a href="#inquiry" onclick="prepareInquiry('course', '')" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-brandPink to-[#d91b5a] hover:brightness-110 text-white text-xs sm:text-sm font-semibold shadow-lg glow-pink transition-all active:scale-95">
+            <span>Enroll Now</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </a>
+
+          <!-- Hamburger Button for Mobile -->
+          <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-gray-200 hover:text-white">
+            <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden lg:hidden pb-5 pt-2 border-t border-white/10 space-y-2">
+        <a href="#home" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-gray-200 hover:bg-white/5 hover:text-brandCyan">Home</a>
+        <a href="#courses" onclick="filterCourses('adult'); closeMobileMenu();" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-gray-200 hover:bg-white/5 hover:text-brandCyan">Adult Courses (လူကြီးသင်တန်းများ)</a>
+        <a href="#courses" onclick="filterCourses('kids'); closeMobileMenu();" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-gray-200 hover:bg-white/5 hover:text-brandPink">Kids Courses (ကလေးသင်တန်းများ)</a>
+        <a href="#services" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-gray-200 hover:bg-white/5 hover:text-brandCyan">Digital Services (ဝန်ဆောင်မှုများ)</a>
+        <a href="#contact" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-gray-200 hover:bg-white/5 hover:text-brandCyan">Location & Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HIGH-TECH HERO SECTION ==================== -->
+  <section id="home" class="relative pt-12 pb-20 sm:pt-20 sm:pb-28 overflow-hidden">
+    <div class="absolute inset-0 tech-grid pointer-events-none"></div>
+    <canvas id="particle-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-60"></canvas>
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-brandPink/20 rounded-full blur-[120px] pointer-events-none animate-pulse-slow"></div>
+    <div class="absolute top-1/3 -right-24 w-96 h-96 bg-brandCyan/15 rounded-full blur-[120px] pointer-events-none animate-pulse-slow"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Hero Content -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-brandCyan/30 text-xs sm:text-sm font-medium text-brandCyan mb-6">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brandCyan opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brandCyan"></span>
+            </span>
+            <span>လုံးခင်း၊ ဖားကန့်မြို့ • ခေတ်မီကွန်ပျူတာနှင့် နည်းပညာသင်တန်း</span>
+          </div>
+
+          <h1 class="font-display font-bold text-3xl sm:text-5xl lg:text-[54px] text-white tracking-tight leading-[1.18]">
+            Future-Ready <span class="text-transparent bg-clip-text bg-gradient-to-r from-brandCyan via-white to-brandPink">Digital &amp; Creative</span> Skills in Hpakant
+          </h1>
+
+          <p class="mt-4 text-lg sm:text-xl font-semibold text-gray-200 leading-relaxed">
+            ဖားကန့်မြို့၏ ခေတ်မီကွန်ပျူတာနှင့် နည်းပညာသင်တန်းကျောင်း
+          </p>
+
+          <p class="mt-4 text-sm sm:text-base text-gray-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            လုပ်ငန်းခွင်သုံး Office Software များ၊ Professional Graphic Design နှင့် ကလေးငယ်များအတွက် Coding &amp; Digital အခြေခံများကို လက်တွေ့ကျကျ သင်ကြားပေးနေပါသည်။ ထို့အပြင် Software, Printing, Logo Design နှင့် Video Editing ဝန်ဆောင်မှုများကိုလည်း တစ်နေရာတည်းတွင် ဝန်ဆောင်မှုပေးလျက်ရှိပါသည်။
+          </p>
+
+          <!-- Primary & Secondary Hero Action Buttons -->
+          <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a href="#courses" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-brandCyan to-[#00b8d4] text-[#07090E] font-bold text-sm sm:text-base shadow-lg glow-cyan hover:brightness-110 transition-all active:scale-95">
+              <span>Explore Courses</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </a>
+
+            <a href="tel:09266480825" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-brandPink/15 hover:bg-brandPink/25 border border-brandPink/60 text-white font-semibold text-sm sm:text-base transition-all active:scale-95">
+              <svg class="w-5 h-5 text-brandPink" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              <span>Enroll Now (09-266480825)</span>
+            </a>
+
+            <button onclick="copyPhone()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-gray-300 hover:text-white text-sm font-medium transition-all" title="Copy Phone Number">
+              <svg class="w-4 h-4 text-brandCyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              <span>Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Hero Futuristic Visual Card -->
+        <div class="lg:col-span-5">
+          <div class="relative mx-auto max-w-md animate-float">
+            <div class="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-brandPink via-brandCyan to-brandPink opacity-40 blur-lg"></div>
+            
+            <div class="relative rounded-3xl bg-[#0B101B]/90 border border-white/15 p-6 sm:p-8 backdrop-blur-xl shadow-2xl">
+              <div class="flex items-center justify-between pb-5 mb-6 border-b border-white/10">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-brandPink"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                  <span class="w-3 h-3 rounded-full bg-brandCyan"></span>
+                </div>
+                <span class="text-xs font-mono text-gray-400">LINK_SYSTEM // v2.6</span>
+              </div>
+
+              <div class="flex flex-col items-center text-center py-4">
+                <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-brandPink/20 to-brandCyan/10 border border-brandPink/40 flex items-center justify-center shadow-[0_0_40px_rgba(242,41,107,0.3)] mb-5">
+                  <svg class="w-16 h-16" viewBox="0 0 120 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 6H48L54 14L48 22H22V42H48L54 50L48 58H12L4 48V16L12 6Z" fill="#F2296B"/>
+                    <path d="M108 6H72L66 14L72 22H98V42H72L66 50L72 58H108L116 48V16L108 6Z" fill="#F2296B"/>
+                    <path d="M38 28H82L86 32L82 36H38L34 32L38 28Z" fill="#F2296B"/>
+                  </svg>
+                </div>
+                <h2 class="font-display font-bold text-xl text-white">Link Computer Training Center</h2>
+                <p class="text-xs text-brandCyan font-medium mt-1">Connect Your Future With Technology</p>
+              </div>
+
+              <div class="mt-4 space-y-3">
+                <div class="flex items-center justify-between p-3 rounded-xl bg-white/[0.03] border border-white/10">
+                  <div class="flex items-center gap-3">
+                    <span class="w-2 h-2 rounded-full bg-brandCyan"></span>
+                    <span class="text-xs sm:text-sm text-gray-200 font-medium">Adult Professional Tracks</span>
+                  </div>
+                  <span class="text-xs font-mono px-2.5 py-0.5 rounded-md bg-brandCyan/15 text-brandCyan">6 Courses</span>
+                </div>
+                <div class="flex items-center justify-between p-3 rounded-xl bg-white/[0.03] border border-white/10">
+                  <div class="flex items-center gap-3">
+                    <span class="w-2 h-2 rounded-full bg-brandPink"></span>
+                    <span class="text-xs sm:text-sm text-gray-200 font-medium">Kids Future Tech &amp; Coding</span>
+                  </div>
+                  <span class="text-xs font-mono px-2.5 py-0.5 rounded-md bg-brandPink/15 text-brandPink">4 Courses</span>
+                </div>
+                <div class="flex items-center justify-between p-3 rounded-xl bg-white/[0.03] border border-white/10">
+                  <div class="flex items-center gap-3">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span class="text-xs sm:text-sm text-gray-200 font-medium">Creative &amp; IT Services</span>
+                  </div>
+                  <span class="text-xs font-mono px-2.5 py-0.5 rounded-md bg-emerald-400/15 text-emerald-300">4 Services</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tech Stats Bar -->
+      <div class="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass-card rounded-2xl p-5 text-center sm:text-left">
+          <div class="text-brandCyan font-display font-bold text-2xl sm:text-3xl">100%</div>
+          <div class="text-sm font-semibold text-white mt-1">Practical Hands-on</div>
+          <div class="text-xs text-gray-400 mt-0.5">ကွန်ပျူတာဖြင့် လက်တွေ့ဦးစားပေးသင်ကြားမှု</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 text-center sm:text-left">
+          <div class="text-brandPink font-display font-bold text-2xl sm:text-3xl">10 Courses</div>
+          <div class="text-sm font-semibold text-white mt-1">Adult &amp; Kids Programs</div>
+          <div class="text-xs text-gray-400 mt-0.5">လူကြီးနှင့် ကလေးသီးသန့်သင်တန်းများ</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 text-center sm:text-left">
+          <div class="text-brandCyan font-display font-bold text-2xl sm:text-3xl">4 Services</div>
+          <div class="text-sm font-semibold text-white mt-1">Digital &amp; Creative Hub</div>
+          <div class="text-xs text-gray-400 mt-0.5">Software, Printing, Logo &amp; Video</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 text-center sm:text-left">
+          <div class="text-brandPink font-display font-bold text-2xl sm:text-3xl">Flexible</div>
+          <div class="text-sm font-semibold text-white mt-1">Batch Timings</div>
+          <div class="text-xs text-gray-400 mt-0.5">မနက်၊ နေ့လယ်၊ ညနေနှင့် စနေ/တနင်္ဂနွေ</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE COURSES SECTION ==================== -->
+  <section id="courses" class="py-20 relative border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-brandCyan/10 border border-brandCyan/30 text-brandCyan text-xs font-semibold uppercase tracking-wider mb-3">
+          Training Programs
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">
+          ဖွင့်လှစ်သင်ကြားပေးနေသော သင်တန်းများ
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-gray-400">
+          လုပ်ငန်းခွင်ဝင်ရောက်မည့် လူကြီးများအတွက် အဆင့်မြင့်သင်တန်း (၆) မျိုးနှင့် မျိုးဆက်သစ်ကလေးငယ်များအတွက် နည်းပညာသင်တန်း (၄) မျိုးကို ရွေးချယ်တက်ရောက်နိုင်ပါသည်။
+        </p>
+
+        <div class="mt-8 inline-flex flex-wrap justify-center gap-2 p-1.5 rounded-2xl bg-[#0D121E] border border-white/10">
+          <button onclick="filterCourses('all')" id="tab-all" class="filter-tab active px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-gradient-to-r from-brandCyan to-[#00b8d4] text-[#07090E] shadow-md">
+            All Courses (10)
+          </button>
+          <button onclick="filterCourses('adult')" id="tab-adult" class="filter-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-gray-300 hover:text-white">
+            Course For Adult (6)
+          </button>
+          <button onclick="filterCourses('kids')" id="tab-kids" class="filter-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-gray-300 hover:text-white">
+            Course For Kids (4)
+          </button>
+        </div>
+      </div>
+
+      <div id="courses-grid" class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated cleanly via JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROFESSIONAL SERVICES SECTION (BENTO GRID) ==================== -->
+  <section id="services" class="py-20 relative bg-[#090D16] border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="inline-block px-3.5 py-1 rounded-full bg-brandPink/10 border border-brandPink/30 text-brandPink text-xs font-semibold uppercase tracking-wider mb-3">
+            Digital &amp; Creative Studio
+          </span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">
+            Our Digital &amp; Creative Services
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-gray-400">
+            သင်တန်းများအပြင် လူကြီးမင်းတို့၏ လုပ်ငန်းနှင့် ကိုယ်ပိုင်အသုံးပြုမှုများအတွက် စိတ်ချယုံကြည်ရသော ဝန်ဆောင်မှုများ
+          </p>
+        </div>
+        <a href="#inquiry" onclick="prepareInquiry('service', '')" class="inline-flex items-center gap-2 text-sm font-semibold text-brandCyan hover:text-white transition-colors">
+          <span>ဝန်ဆောင်မှုအားလုံးအတွက် ဆက်သွယ်ရန်</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+
+      <!-- Bento Grid for 4 Services -->
+      <div class="grid md:grid-cols-12 gap-6">
+        
+        <!-- Service 1: Software Service -->
+        <div class="md:col-span-7 glass-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden group">
+          <div class="absolute top-0 right-0 w-40 h-40 bg-brandCyan/10 rounded-full blur-3xl group-hover:bg-brandCyan/20 transition-all"></div>
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-brandCyan/15 border border-brandCyan/30 flex items-center justify-center text-brandCyan mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-white">Software Service</h3>
+            <p class="text-xs font-medium text-brandCyan mt-1">Windows, Application Installation &amp; System Troubleshooting</p>
+            <p class="mt-4 text-sm text-gray-300 leading-relaxed">
+              ကွန်ပျူတာ Windows တင်ခြင်း၊ လုပ်ငန်းသုံးနှင့် ဒီဇိုင်းဆော့ဖ်ဝဲလ်များ ထည့်သွင်းပေးခြင်း၊ Virus ရှင်းလင်းခြင်းနှင့် ကွန်ပျူတာ Software ပိုင်းဆိုင်ရာ ပြဿနာများကို စိတ်တိုင်းကျ ပြုပြင်ဝန်ဆောင်မှုပေးပါသည်။
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
+            <span class="text-xs text-gray-400">Fast &amp; Reliable Support</span>
+            <button onclick="prepareInquiry('service', 'Software Service')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brandCyan/15 hover:bg-brandCyan text-brandCyan hover:text-[#07090E] border border-brandCyan/40 text-xs font-bold transition-all">
+              <span>Request Service</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Service 2: Printing Service -->
+        <div class="md:col-span-5 glass-card glass-card-pink rounded-3xl p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden group">
+          <div class="absolute top-0 right-0 w-40 h-40 bg-brandPink/10 rounded-full blur-3xl group-hover:bg-brandPink/20 transition-all"></div>
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-brandPink/15 border border-brandPink/30 flex items-center justify-center text-brandPink mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-white">Printing Service</h3>
+            <p class="text-xs font-medium text-brandPink mt-1">High-Quality Document, Photo &amp; Custom Printing</p>
+            <p class="mt-4 text-sm text-gray-300 leading-relaxed">
+              စာရွက်စာတမ်းများ Print ထုတ်ခြင်း၊ ဓာတ်ပုံများ ကြည်လင်ပြတ်သားစွာ ထုတ်ပေးခြင်း၊ ဖိတ်စာ၊ လိပ်စာကတ်နှင့် စာစီစာရိုက် ဝန်ဆောင်မှုများကို အရည်အသွေးကောင်းမွန်စွာ ဆောင်ရွက်ပေးပါသည်။
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
+            <span class="text-xs text-gray-400">Crisp Color &amp; B/W Print</span>
+            <button onclick="prepareInquiry('service', 'Printing Service')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brandPink/15 hover:bg-brandPink text-brandPink hover:text-white border border-brandPink/40 text-xs font-bold transition-all">
+              <span>Request Service</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Service 3: Logo Design Service -->
+        <div class="md:col-span-5 glass-card glass-card-pink rounded-3xl p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden group">
+          <div class="absolute bottom-0 left-0 w-40 h-40 bg-brandPink/10 rounded-full blur-3xl group-hover:bg-brandPink/20 transition-all"></div>
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-brandPink/15 border border-brandPink/30 flex items-center justify-center text-brandPink mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-white">Logo Design Service</h3>
+            <p class="text-xs font-medium text-brandPink mt-1">Modern Brand Identity &amp; Vector Logo Creation</p>
+            <p class="mt-4 text-sm text-gray-300 leading-relaxed">
+              ဆိုင်၊ ကုမ္ပဏီ၊ Online Shop နှင့် အဖွဲ့အစည်းများအတွက် ခေတ်မီဆန်းသစ်ပြီး မှတ်မိလွယ်သော ကိုယ်ပိုင် Brand Logo ဒီဇိုင်းများကို Vector File များဖြင့် စိတ်တိုင်းကျ ဖန်တီးရေးဆွဲပေးပါသည်။
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
+            <span class="text-xs text-gray-400">AI, EPS, PNG &amp; SVG Files</span>
+            <button onclick="prepareInquiry('service', 'Logo Design Service')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brandPink/15 hover:bg-brandPink text-brandPink hover:text-white border border-brandPink/40 text-xs font-bold transition-all">
+              <span>Request Service</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Service 4: Video Editing Service -->
+        <div class="md:col-span-7 glass-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden group">
+          <div class="absolute bottom-0 right-0 w-40 h-40 bg-brandCyan/10 rounded-full blur-3xl group-hover:bg-brandCyan/20 transition-all"></div>
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-brandCyan/15 border border-brandCyan/30 flex items-center justify-center text-brandCyan mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-white">Video Editing Service</h3>
+            <p class="text-xs font-medium text-brandCyan mt-1">Promotional, Social Media &amp; Event Video Production</p>
+            <p class="mt-4 text-sm text-gray-300 leading-relaxed">
+              Facebook, TikTok, YouTube ကြော်ငြာဗီဒီယိုများ၊ ဆိုင်မိတ်ဆက်ဗီဒီယိုများနှင့် ပွဲအခမ်းအနား အမှတ်တရ ဗီဒီယိုများကို စာတန်းထိုး၊ အသံနှင့် Effect များဖြင့် ဆွဲဆောင်မှုရှိအောင် တည်းဖြတ်ပေးပါသည်။
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
+            <span class="text-xs text-gray-400">HD / 4K Social &amp; Promo Ready</span>
+            <button onclick="prepareInquiry('service', 'Video Editing Service')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brandCyan/15 hover:bg-brandCyan text-brandCyan hover:text-[#07090E] border border-brandCyan/40 text-xs font-bold transition-all">
+              <span>Request Service</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== QUICK ENROLLMENT & SERVICE INQUIRY SECTION ==================== -->
+  <section id="inquiry" class="py-20 relative border-t border-white/5">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+        
+        <!-- Left Info Panel -->
+        <div class="lg:col-span-5 space-y-6">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-brandCyan/10 border border-brandCyan/30 text-brandCyan text-xs font-semibold uppercase tracking-wider">
+            Fast Registration
+          </span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white leading-tight">
+            သင်တန်းအပ်နှံရန်နှင့် ဝန်ဆောင်မှု မှာယူရန်
+          </h2>
+          <p class="text-sm sm:text-base text-gray-400 leading-relaxed">
+            တက်ရောက်လိုသော သင်တန်း သို့မဟုတ် အပ်နှံလိုသော ဝန်ဆောင်မှုကို ရွေးချယ်ပြီး အချက်အလက်များ ဖြည့်သွင်းပေးပို့နိုင်ပါသည်။ ဖုန်းဖြင့် တိုက်ရိုက်ဆက်သွယ်မေးမြန်းလိုပါကလည်း အချိန်မရွေး ဆက်သွယ်နိုင်ပါသည်။
+          </p>
+
+          <!-- Direct Contact Card -->
+          <div class="glass-card rounded-2xl p-6 space-y-4">
+            <div class="flex items-start gap-3.5">
+              <div class="p-2.5 rounded-xl bg-brandPink/15 text-brandPink shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <div>
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-400">သင်တန်းတည်နေရာ</h4>
+                <p class="text-sm text-gray-100 mt-1 leading-relaxed">
+                  ဦးစိုးနွားခြံအနီး၊ ဘုရားကျောင်းကုန်းအဆင်း(အောင်ရာဖက်သို့)၊ လုံးခင်း၊ ဖားကန့်မြို့၊ ကချင်ပြည်နယ်။
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5 pt-3 border-t border-white/10">
+              <div class="p-2.5 rounded-xl bg-brandCyan/15 text-brandCyan shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              </div>
+              <div class="flex-1">
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-400">ဖုန်းနံပါတ် / Viber</h4>
+                <div class="flex flex-wrap items-center gap-3 mt-1">
+                  <a href="tel:09266480825" class="font-display font-bold text-lg text-white hover:text-brandCyan transition-colors">
+                    09-266480825
+                  </a>
+                  <button onclick="copyPhone()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-gray-200 transition-all">
+                    Copy
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Form (Connected to Formspree) -->
+        <div class="lg:col-span-7">
+          <form id="inquiry-form" action="https://formspree.io/f/meakgqvo" method="POST" class="glass-card rounded-3xl p-6 sm:p-8 space-y-5 border border-white/15">
+            
+            <!-- Inquiry Type Toggle -->
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">
+                အမျိုးအစား ရွေးချယ်ပါ (Inquiry Type)
+              </label>
+              <div class="grid grid-cols-2 gap-3 p-1.5 rounded-2xl bg-[#07090E] border border-white/10">
+                <button type="button" id="type-course-btn" onclick="setInquiryType('course')" class="py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-brandPink text-white shadow-md">
+                  Course Enrollment (သင်တန်းအပ်ရန်)
+                </button>
+                <button type="button" id="type-service-btn" onclick="setInquiryType('service')" class="py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all text-gray-400 hover:text-white">
+                  Service Request (ဝန်ဆောင်မှု)
+                </button>
+              </div>
+            </div>
+
+            <!-- Dynamic Select Dropdown -->
+            <div>
+              <label id="select-label" for="item-select" class="block text-sm font-medium text-gray-200 mb-1.5">
+                တက်ရောက်လိုသော သင်တန်းရွေးချယ်ပါ *
+              </label>
+              <select id="item-select" name="course_or_service" required class="w-full px-4 py-3 rounded-xl bg-[#0B101B] border border-white/15 text-white text-sm focus:outline-none focus:border-brandCyan transition-colors">
+                <!-- Populated dynamically via JS -->
+              </select>
+            </div>
+
+            <!-- Name & Phone Grid -->
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="user-name" class="block text-sm font-medium text-gray-200 mb-1.5">
+                  အမည် (Full Name) *
+                </label>
+                <input type="text" id="user-name" name="name" required placeholder="ဥပမာ - မောင်အောင်အောင်" class="w-full px-4 py-3 rounded-xl bg-[#0B101B] border border-white/15 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-brandCyan transition-colors" />
+              </div>
+              <div>
+                <label for="user-phone" class="block text-sm font-medium text-gray-200 mb-1.5">
+                  ဖုန်းနံပါတ် (Phone / Viber) *
+                </label>
+                <input type="tel" id="user-phone" name="phone" required placeholder="09-xxxxxxxxx" class="w-full px-4 py-3 rounded-xl bg-[#0B101B] border border-white/15 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-brandCyan transition-colors" />
+              </div>
+            </div>
+
+            <!-- Preferred Class Time (Visible for Course Enrollment) -->
+            <div id="time-field-wrapper">
+              <label for="preferred-time" class="block text-sm font-medium text-gray-200 mb-1.5">
+                အဆင်ပြေမည့် သင်တန်းချိန် (Preferred Class Time)
+              </label>
+              <select id="preferred-time" name="preferred_time" class="w-full px-4 py-3 rounded-xl bg-[#0B101B] border border-white/15 text-white text-sm focus:outline-none focus:border-brandCyan transition-colors">
+                <option value="Morning Batch (မနက်ပိုင်း)">Morning Batch (မနက်ပိုင်း)</option>
+                <option value="Day Batch (နေ့လယ်ပိုင်း)">Day Batch (နေ့လယ်ပိုင်း)</option>
+                <option value="Evening Batch (ညနေပိုင်း)">Evening Batch (ညနေပိုင်း)</option>
+                <option value="Weekend Batch (စနေ / တနင်္ဂနွေ)">Weekend Batch (စနေ / တနင်္ဂနွေ)</option>
+              </select>
+            </div>
+
+            <!-- Additional Message -->
+            <div>
+              <label for="user-message" class="block text-sm font-medium text-gray-200 mb-1.5">
+                ထပ်မံမေးမြန်းလိုသည်များ (Message - Optional)
+              </label>
+              <textarea id="user-message" name="message" rows="3" placeholder="သင်တန်းစမည့်ရက်၊ သင်တန်းကြေး သို့မဟုတ် ဝန်ဆောင်မှုအသေးစိတ် မေးမြန်းလိုသည်များ ရေးသားနိုင်ပါသည်..." class="w-full px-4 py-3 rounded-xl bg-[#0B101B] border border-white/15 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-brandCyan transition-colors"></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" id="submit-btn" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-brandPink to-[#d91b5a] hover:brightness-110 text-white font-bold text-sm sm:text-base shadow-lg glow-pink transition-all active:scale-[0.99] flex items-center justify-center gap-2">
+              <span id="submit-btn-text">စာရင်းပေးသွင်းမည် (Submit Request)</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LOCATION & MODERN FOOTER ==================== -->
+  <footer id="contact" class="bg-[#05070B] border-t border-white/10 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        
+        <!-- Brand Column -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-white/[0.04] border border-brandPink/40">
+              <svg class="w-6 h-6" viewBox="0 0 120 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 6H48L54 14L48 22H22V42H48L54 50L48 58H12L4 48V16L12 6Z" fill="#F2296B"/>
+                <path d="M108 6H72L66 14L72 22H98V42H72L66 50L72 58H108L116 48V16L108 6Z" fill="#F2296B"/>
+                <path d="M38 28H82L86 32L82 36H38L34 32L38 28Z" fill="#F2296B"/>
+              </svg>
+            </div>
+            <div>
+              <span class="block font-display font-bold text-lg text-white">Link Computer Training Center</span>
+              <span class="block text-xs text-brandCyan">Lonkhin, Hpakant, Kachin State</span>
+            </div>
+          </div>
+
+          <p class="text-sm text-gray-400 leading-relaxed pt-2">
+            <strong class="text-gray-200">လိပ်စာ -</strong> ဦးစိုးနွားခြံအနီး၊ ဘုရားကျောင်းကုန်းအဆင်း(အောင်ရာဖက်သို့)၊ လုံးခင်း၊ ဖားကန့်မြို့၊ ကချင်ပြည်နယ်။
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="tel:09266480825" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brandPink text-white text-xs font-bold hover:brightness-110 transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              <span>Call: 09-266480825</span>
+            </a>
+            <button onclick="copyPhone()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs text-gray-300 transition-all">
+              <span>Copy Number</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Adult Courses Quick Links -->
+        <div class="lg:col-span-3">
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-brandCyan mb-4">Course For Adult</h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-gray-400">
+            <li><a href="#courses" onclick="filterCourses('adult')" class="hover:text-white transition-colors">• I Office Basic</a></li>
+            <li><a href="#courses" onclick="filterCourses('adult')" class="hover:text-white transition-colors">• I Office Advanced</a></li>
+            <li><a href="#courses" onclick="filterCourses('adult')" class="hover:text-white transition-colors">• Business Excel</a></li>
+            <li><a href="#courses" onclick="filterCourses('adult')" class="hover:text-white transition-colors">• Graphic Design Basic</a></li>
+            <li><a href="#courses" onclick="filterCourses('adult')" class="hover:text-white transition-colors">• Business Adobe Photoshop</a></li>
+            <li><a href="#courses" onclick="filterCourses('adult')" class="hover:text-white transition-colors">• Business Adobe Illustrator</a></li>
+          </ul>
+        </div>
+
+        <!-- Kids Courses & Services -->
+        <div class="lg:col-span-4 grid grid-cols-2 gap-6">
+          <div>
+            <h4 class="font-display font-bold text-sm uppercase tracking-wider text-brandPink mb-4">Course For Kids</h4>
+            <ul class="space-y-2 text-xs sm:text-sm text-gray-400">
+              <li><a href="#courses" onclick="filterCourses('kids')" class="hover:text-white transition-colors">• I Office Basic For Kids</a></li>
+              <li><a href="#courses" onclick="filterCourses('kids')" class="hover:text-white transition-colors">• Coding For Kids</a></li>
+              <li><a href="#courses" onclick="filterCourses('kids')" class="hover:text-white transition-colors">• Paint For Kids</a></li>
+              <li><a href="#courses" onclick="filterCourses('kids')" class="hover:text-white transition-colors">• Graphic Design For Kids</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-4">Services</h4>
+            <ul class="space-y-2 text-xs sm:text-sm text-gray-400">
+              <li><a href="#services" class="hover:text-brandCyan transition-colors">• Software Service</a></li>
+              <li><a href="#services" class="hover:text-brandCyan transition-colors">• Printing Service</a></li>
+              <li><a href="#services" class="hover:text-brandCyan transition-colors">• Logo Design Service</a></li>
+              <li><a href="#services" class="hover:text-brandCyan transition-colors">• Video Editing Service</a></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Copyright -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+        <p>&copy; <span id="current-year"></span> Link Computer Training Center. All Rights Reserved.</p>
+        <p>လုံးခင်း၊ ဖားကန့်မြို့၊ ကချင်ပြည်နယ် • Tel: 09-266480825</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== COURSE SYLLABUS MODAL ==================== -->
+  <div id="syllabus-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="relative w-full max-w-lg rounded-3xl bg-[#0D1322] border border-white/15 p-6 sm:p-8 shadow-2xl transform transition-all">
+      <button onclick="closeSyllabusModal()" aria-label="Close Modal" class="absolute top-5 right-5 p-2 rounded-xl bg-white/5 hover:bg-white/15 text-gray-400 hover:text-white transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div id="modal-badge" class="inline-block px-3 py-1 rounded-full text-xs font-semibold mb-3"></div>
+      <h3 id="modal-title" class="font-display font-bold text-2xl text-white"></h3>
+      <p id="modal-subtitle" class="text-sm text-gray-300 mt-2 leading-relaxed"></p>
+
+      <div class="mt-5 pt-5 border-t border-white/10">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-brandCyan mb-3">သင်ကြားမည့် အဓိကခေါင်းစဉ်များ (Course Highlights)</h4>
+        <ul id="modal-topics" class="space-y-2.5 text-sm text-gray-200"></ul>
+      </div>
+
+      <div class="mt-7 flex flex-col sm:flex-row gap-3">
+        <button id="modal-enroll-btn" class="flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-brandPink to-[#d91b5a] hover:brightness-110 text-white font-bold text-sm shadow-lg glow-pink transition-all">
+          ဒီသင်တန်းအပ်နှံမည် (Enroll Now)
+        </button>
+        <button onclick="closeSyllabusModal()" class="py-3 px-5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-gray-300 text-sm font-medium transition-all">
+          ပိတ်မည်
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SUBMISSION CONFIRMATION MODAL ==================== -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="relative w-full max-w-md rounded-3xl bg-[#0D1322] border border-brandCyan/40 p-6 sm:p-8 shadow-2xl text-center">
+      <div class="w-16 h-16 rounded-2xl bg-brandCyan/15 border border-brandCyan/40 text-brandCyan flex items-center justify-center mx-auto mb-5">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <h3 class="font-display font-bold text-2xl text-white">စာရင်းပေးသွင်းမှု အောင်မြင်ပါသည်</h3>
+      <p class="text-sm text-gray-300 mt-2">
+        Link Computer Training Center မှ လူကြီးမင်းထံ အမြန်ဆုံး ပြန်လည်ဆက်သွယ်ပေးပါမည်။
+      </p>
+
+      <div id="confirm-summary" class="mt-5 p-4 rounded-2xl bg-white/[0.04] border border-white/10 text-left text-xs sm:text-sm space-y-1.5 text-gray-200"></div>
+
+      <div class="mt-6 flex flex-col gap-2.5">
+        <a href="tel:09266480825" class="w-full py-3 px-5 rounded-xl bg-brandPink hover:brightness-110 text-white font-bold text-sm transition-all flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          <span>တိုက်ရိုက်ဖုန်းခေါ်ရန် (09-266480825)</span>
+        </a>
+        <button onclick="closeConfirmModal()" class="w-full py-2.5 px-5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-gray-300 text-sm font-medium transition-all">
+          အိုကေ (Done)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // Formspree Endpoint URL
+    const FORMSPREE_ENDPOINT = "https://formspree.io/f/meakgqvo";
+
+    // 1. Course & Service Data Repository
+    const coursesData = [
+      // Course For Adult (6 Courses)
+      {
+        id: 'i-office-basic',
+        title: 'I Office Basic',
+        category: 'adult',
+        badge: 'Course For Adult',
+        shortDesc: 'ကွန်ပျူတာအခြေခံ၊ မြန်မာ/အင်္ဂလိပ် လက်ကွက်နှင့် ရုံးသုံး Word, Excel, PowerPoint အခြေခံများကို လက်တွေ့သင်ကြားပေးသည်။',
+        topics: [
+          'Computer Hardware & Windows OS အခြေခံ အသုံးပြုနည်း',
+          'Myanmar Unicode & English Typing လက်ကွက်ကျွမ်းကျင်မှု',
+          'Microsoft Word ဖြင့် ရုံးစာ၊ ဖိတ်စာနှင့် အစီရင်ခံစာ ရိုက်နည်း',
+          'Microsoft Excel & PowerPoint အခြေခံ ဇယားဆွဲခြင်းနှင့် Presentation ပြုလုပ်ခြင်း'
+        ],
+        icon: '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>'
+      },
+      {
+        id: 'i-office-advanced',
+        title: 'I Office Advanced',
+        category: 'adult',
+        badge: 'Course For Adult',
+        shortDesc: 'ရုံးလုပ်ငန်းခွင်တွင် ကျွမ်းကျင်စွာ ဦးဆောင်နိုင်ရန် Advanced Document, Complex Spreadsheet နှင့် Professional Presentation များ။',
+        topics: [
+          'Advanced MS Word (Mail Merge, Table of Contents, Styles & Formatting)',
+          'Advanced MS Excel Formulas, Data Validation & Conditional Formatting',
+          'Professional PowerPoint Animation, Master Slide & Business Pitching',
+          'PDF Conversion, Cloud File Sharing & Office Productivity Tools'
+        ],
+        icon: '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>'
+      },
+      {
+        id: 'business-excel',
+        title: 'Business Excel',
+        category: 'adult',
+        badge: 'Course For Adult',
+        shortDesc: 'စာရင်းကိုင်၊ HR၊ Sale နှင့် စီးပွားရေးလုပ်ငန်းရှင်များအတွက် Excel Formulas, Pivot Table နှင့် Dashboard တည်ဆောက်နည်း။',
+        topics: [
+          'Business Formulas (VLOOKUP, XLOOKUP, INDEX-MATCH, SUMIFS, IF)',
+          'စာရင်းဇယားများကို Pivot Table & Pivot Chart ဖြင့် ခွဲခြမ်းစိတ်ဖြာခြင်း',
+          'Inventory, Stock Control, Payroll နှင့် Sale Report များ တည်ဆောက်ခြင်း',
+          'Interactive Business Dashboard ဖန်တီးခြင်းနှင့် Data Cleaning'
+        ],
+        icon: '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>'
+      },
+      {
+        id: 'graphic-design-basic',
+        title: 'Graphic Design Basic',
+        category: 'adult',
+        badge: 'Course For Adult',
+        shortDesc: 'ဒီဇိုင်းပညာရပ် စတင်လေ့လာလိုသူများအတွက် Color Theory, Typography, Layout နှင့် Social Media Post ဖန်တီးမှု အခြေခံ။',
+        topics: [
+          'Design Principles, Color Harmony နှင့် Font ရွေးချယ်အသုံးပြုနည်း',
+          'Facebook / Social Media ကြော်ငြာပိုစတာ ဒီဇိုင်းဖွဲ့စည်းပုံ',
+          'ဓာတ်ပုံပြုပြင်ခြင်းနှင့် Vector အခြေခံ သဘောတရားများ',
+          'လက်တွေ့ Project များဖြင့် ကိုယ်ပိုင် Portfolio စတင်တည်ဆောက်ခြင်း'
+        ],
+        icon: '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 011.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>'
+      },
+      {
+        id: 'business-photoshop',
+        title: 'Business Adobe Photoshop',
+        category: 'adult',
+        badge: 'Course For Adult',
+        shortDesc: 'လုပ်ငန်းသုံး ကြော်ငြာပိုစတာများ၊ Product Photo Retouching၊ Banner နှင့် Vinyl ဒီဇိုင်းများကို ကျွမ်းကျင်စွာ ဖန်တီးနည်း။',
+        topics: [
+          'Layer Masking, Pen Tool Selection နှင့် Background ဖယ်ရှားခြင်း',
+          'Product Photo Retouching, Color Grading နှင့် Lighting Effects',
+          'Social Media Ads, Cover Photo, Vinyl နှင့် Banner ဒီဇိုင်းများ',
+          'Print & Digital အတွက် အရည်အသွေးမြင့် Export ထုတ်နည်း'
+        ],
+        icon: '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>'
+      },
+      {
+        id: 'business-illustrator',
+        title: 'Business Adobe Illustrator',
+        category: 'adult',
+        badge: 'Course For Adult',
+        shortDesc: 'Brand Logo များ၊ Packaging ဘူးခွံဒီဇိုင်းများ၊ လိပ်စာကတ်၊ ဘောက်ချာနှင့် Vector Illustration များ ဖန်တီးနည်း။',
+        topics: [
+          'Pen Tool, Shape Builder နှင့် Pathfinder ကျွမ်းကျင်စွာ အသုံးပြုနည်း',
+          'Professional Brand Logo နှင့် Mascot Vector ရေးဆွဲခြင်း',
+          'Business Card, Brochure, Menu နှင့် Packaging ဒီဇိုင်းများ',
+          'ပုံနှိပ်လုပ်ငန်း (Offset / Digital Printing) အတွက် CMYK File ပြင်ဆင်နည်း'
+        ],
+        icon: '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg>'
+      },
+
+      // Course For Kids (4 Courses)
+      {
+        id: 'i-office-kids',
+        title: 'I Office Basic For Kids',
+        category: 'kids',
+        badge: 'Course For Kids',
+        shortDesc: 'ကလေးငယ်များ ကွန်ပျူတာကို စနစ်တကျ ကိုင်တွယ်တတ်စေရန် Typing၊ စာစီစာရိုက်နှင့် ကျောင်းသင်ခန်းစာ Presentation အခြေခံ။',
+        topics: [
+          'ကွန်ပျူတာ အစိတ်အပိုင်းများနှင့် ဘေးကင်းစွာ အသုံးပြုနည်း',
+          'ပျော်ရွှင်ဖွယ် Typing Game များဖြင့် လက်ကွက်လေ့ကျင့်ခြင်း',
+          'MS Word ဖြင့် ပုံပြင်နှင့် စာစီစာကုံးများ ရေးသားအလှဆင်ခြင်း',
+          'MS PowerPoint ဖြင့် ကျောင်း Project Slide များ ဖန်တီးခြင်း'
+        ],
+        icon: '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>'
+      },
+      {
+        id: 'coding-for-kids',
+        title: 'Coding For Kids',
+        category: 'kids',
+        badge: 'Course For Kids',
+        shortDesc: 'ကလေးများ၏ တွေးခေါ်နိုင်စွမ်း (Logical Thinking) တိုးတက်စေရန် Block Coding ဖြင့် ကိုယ်ပိုင် Game နှင့် Animation ဖန်တီးနည်း။',
+        topics: [
+          'Coding နှင့် Algorithm အခြေခံ သဘောတရားများ',
+          'Visual Block Programming (Scratch) ဖြင့် ဇာတ်ကောင်များ လှုပ်ရှားစေခြင်း',
+          'ကိုယ်ပိုင် Mini-Games နှင့် Interactive Stories များ တည်ဆောက်ခြင်း',
+          'ပြဿနာဖြေရှင်းနိုင်စွမ်း (Problem Solving) နှင့် တီထွင်ဖန်တီးမှု လေ့ကျင့်ခြင်း'
+        ],
+        icon: '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>'
+      },
+      {
+        id: 'paint-for-kids',
+        title: 'Paint For Kids',
+        category: 'kids',
+        badge: 'Course For Kids',
+        shortDesc: 'ကွန်ပျူတာ Mouse ကိုင်တွယ်မှု ကျွမ်းကျင်စေပြီး အရောင်စပ်ခြင်းနှင့် ဒစ်ဂျစ်တယ်ပန်းချီ ဖန်တီးမှုစွမ်းရည် မြှင့်တင်ပေးသည်။',
+        topics: [
+          'Digital Brushes, Shapes နှင့် Color Palette အသုံးပြုနည်း',
+          'သဘာဝရှုခင်း၊ တိရစ္ဆာန်လေးများနှင့် ကာတွန်းပုံများ ရေးဆွဲခြင်း',
+          'အရောင်ရွေးချယ်မှုနှင့် စိတ်ကူးဉာဏ် ကွန့်မြူးဖန်တီးခြင်း',
+          'ကိုယ်ပိုင် Digital Art လက်ရာများ စုစည်းပြသခြင်း'
+        ],
+        icon: '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18.37 2.63L14 7l-1.59-1.59a2 2 0 00-2.82 0L8 7l9 9 1.59-1.59a2 2 0 000-2.82L17 10l4.37-4.37a2.12 2.12 0 10-3-3z"/><path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7"/></svg>'
+      },
+      {
+        id: 'graphic-design-kids',
+        title: 'Graphic Design For Kids',
+        category: 'kids',
+        badge: 'Course For Kids',
+        shortDesc: 'ကလေးငယ်များအတွက် မွေးနေ့ဖိတ်စာ၊ ပိုစတာ၊ စတစ်ကာနှင့် ဖန်တီးမှုဆိုင်ရာ ဒီဇိုင်းလက်ရာများကို လွယ်ကူပျော်ရွှင်စွာ ဖန်တီးနည်း။',
+        topics: [
+          'ပုံသဏ္ဌာန်များနှင့် အရောင်များ ပေါင်းစပ်ဖန်တီးနည်း',
+          'Birthday Card, Greeting Card နှင့် School Poster ဒီဇိုင်းများ',
+          'Character & Sticker ဒီဇိုင်းလေးများ ဖန်တီးခြင်း',
+          'ငယ်ရွယ်စဉ်ကတည်းက Creative Digital Skill အခြေခံကောင်း ရရှိစေခြင်း'
+        ],
+        icon: '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+      }
+    ];
+
+    const servicesList = [
+      'Software Service',
+      'Printing Service',
+      'Logo Design Service',
+      'Video Editing Service'
+    ];
+
+    let currentFilter = 'all';
+    let currentInquiryType = 'course';
+
+    // 2. Render Course Cards
+    function renderCourses(filter = 'all') {
+      const grid = document.getElementById('courses-grid');
+      const filtered = filter === 'all' 
+        ? coursesData 
+        : coursesData.filter(c => c.category === filter);
+
+      grid.innerHTML = filtered.map(course => {
+        const isKids = course.category === 'kids';
+        const badgeStyle = isKids 
+          ? 'bg-brandPink/15 text-brandPink border-brandPink/30' 
+          : 'bg-brandCyan/15 text-brandCyan border-brandCyan/30';
+        const iconBoxStyle = isKids
+          ? 'bg-brandPink/15 text-brandPink border-brandPink/30'
+          : 'bg-brandCyan/15 text-brandCyan border-brandCyan/30';
+        const cardHoverClass = isKids ? 'glass-card glass-card-pink' : 'glass-card';
+
+        return `
+          <div class="${cardHoverClass} rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-5">
+                <div class="w-12 h-12 rounded-2xl border ${iconBoxStyle} flex items-center justify-center shrink-0">
+                  ${course.icon}
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-semibold border ${badgeStyle}">
+                  ${course.badge}
+                </span>
+              </div>
+
+              <h3 class="font-display font-bold text-xl text-white">
+                ${course.title}
+              </h3>
+
+              <p class="mt-3 text-sm text-gray-300 leading-relaxed">
+                ${course.shortDesc}
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-2">
+              <button onclick="openSyllabusModal('${course.id}')" class="w-full py-2.5 px-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2">
+                <span>View Syllabus / Inquire</span>
+                <svg class="w-4 h-4 text-brandCyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 3. Filter Tab Handler
+    function filterCourses(category) {
+      currentFilter = category;
+      renderCourses(category);
+
+      const tabs = ['all', 'adult', 'kids'];
+      tabs.forEach(t => {
+        const el = document.getElementById(`tab-${t}`);
+        if (!el) return;
+        if (t === category) {
+          el.className = 'filter-tab active px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-gradient-to-r from-brandCyan to-[#00b8d4] text-[#07090E] shadow-md';
+        } else {
+          el.className = 'filter-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-gray-300 hover:text-white';
+        }
+      });
+    }
+
+    // 4. Syllabus Modal Logic
+    function openSyllabusModal(courseId) {
+      const course = coursesData.find(c => c.id === courseId);
+      if (!course) return;
+
+      const modal = document.getElementById('syllabus-modal');
+      const badgeEl = document.getElementById('modal-badge');
+      const titleEl = document.getElementById('modal-title');
+      const subtitleEl = document.getElementById('modal-subtitle');
+      const topicsEl = document.getElementById('modal-topics');
+      const enrollBtn = document.getElementById('modal-enroll-btn');
+
+      const isKids = course.category === 'kids';
+      badgeEl.textContent = course.badge;
+      badgeEl.className = isKids
+        ? 'inline-block px-3 py-1 rounded-full text-xs font-semibold mb-3 bg-brandPink/15 text-brandPink border border-brandPink/30'
+        : 'inline-block px-3 py-1 rounded-full text-xs font-semibold mb-3 bg-brandCyan/15 text-brandCyan border border-brandCyan/30';
+
+      titleEl.textContent = course.title;
+      subtitleEl.textContent = course.shortDesc;
+
+      topicsEl.innerHTML = course.topics.map(topic => `
+        <li class="flex items-start gap-2.5">
+          <svg class="w-4 h-4 text-brandCyan shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          <span>${topic}</span>
+        </li>
+      `).join('');
+
+      enrollBtn.onclick = () => {
+        closeSyllabusModal();
+        prepareInquiry('course', course.title);
+      };
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSyllabusModal() {
+      const modal = document.getElementById('syllabus-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // 5. Dynamic Enrollment / Service Inquiry Form Logic
+    function setInquiryType(type) {
+      currentInquiryType = type;
+      const courseBtn = document.getElementById('type-course-btn');
+      const serviceBtn = document.getElementById('type-service-btn');
+      const selectLabel = document.getElementById('select-label');
+      const itemSelect = document.getElementById('item-select');
+      const timeWrapper = document.getElementById('time-field-wrapper');
+
+      if (type === 'course') {
+        courseBtn.className = 'py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-brandPink text-white shadow-md';
+        serviceBtn.className = 'py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all text-gray-400 hover:text-white';
+        selectLabel.textContent = 'တက်ရောက်လိုသော သင်တန်းရွေးချယ်ပါ *';
+        timeWrapper.classList.remove('hidden');
+
+        const adultOpts = coursesData.filter(c => c.category === 'adult')
+          .map(c => `<option value="${c.title}">${c.title} (Adult)</option>`).join('');
+        const kidsOpts = coursesData.filter(c => c.category === 'kids')
+          .map(c => `<option value="${c.title}">${c.title} (Kids)</option>`).join('');
+
+        itemSelect.innerHTML = `
+          <optgroup label="Course For Adult">${adultOpts}</optgroup>
+          <optgroup label="Course For Kids">${kidsOpts}</optgroup>
+        `;
+      } else {
+        serviceBtn.className = 'py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-brandCyan text-[#07090E] shadow-md';
+        courseBtn.className = 'py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all text-gray-400 hover:text-white';
+        selectLabel.textContent = 'အပ်နှံလိုသော ဝန်ဆောင်မှုရွေးချယ်ပါ *';
+        timeWrapper.classList.add('hidden');
+
+        itemSelect.innerHTML = servicesList
+          .map(s => `<option value="${s}">${s}</option>`).join('');
+      }
+    }
+
+    function prepareInquiry(type, itemName) {
+      setInquiryType(type);
+      const itemSelect = document.getElementById('item-select');
+      if (itemName) {
+        itemSelect.value = itemName;
+      }
+      const inquiryEl = document.getElementById('inquiry');
+      if (inquiryEl) {
+        inquiryEl.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // Handle Form Submission & Send Data to Formspree
+    document.getElementById('inquiry-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const submitBtn = document.getElementById('submit-btn');
+      const submitBtnText = document.getElementById('submit-btn-text');
+      const originalBtnText = submitBtnText.textContent;
+
+      const item = document.getElementById('item-select').value;
+      const name = document.getElementById('user-name').value.trim();
+      const phone = document.getElementById('user-phone').value.trim();
+      const time = document.getElementById('preferred-time').value;
+      const message = document.getElementById('user-message').value.trim();
+
+      const typeLabel = currentInquiryType === 'course' ? 'Course Enrollment' : 'Service Request';
+      const timeRow = currentInquiryType === 'course' 
+        ? `<div><span class="text-gray-400">သင်တန်းချိန်:</span> <strong class="text-white">${time}</strong></div>` 
+        : '';
+      const msgRow = message 
+        ? `<div><span class="text-gray-400">မှတ်ချက်:</span> <span class="text-gray-200">${message}</span></div>` 
+        : '';
+
+      // Show loading state
+      submitBtn.disabled = true;
+      submitBtnText.textContent = 'ပေးပို့နေပါသည်... (Sending...)';
+
+      try {
+        const response = await fetch(FORMSPREE_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            _subject: `Link Computer Inquiry: ${item} - ${name}`,
+            inquiry_type: typeLabel,
+            course_or_service: item,
+            name: name,
+            phone: phone,
+            preferred_time: currentInquiryType === 'course' ? time : 'N/A',
+            message: message || '-'
+          })
+        });
+
+        if (response.ok) {
+          document.getElementById('confirm-summary').innerHTML = `
+            <div><span class="text-gray-400">အမျိုးအစား:</span> <strong class="text-brandCyan">${typeLabel}</strong></div>
+            <div><span class="text-gray-400">ရွေးချယ်မှု:</span> <strong class="text-brandPink">${item}</strong></div>
+            <div><span class="text-gray-400">အမည်:</span> <strong class="text-white">${name}</strong></div>
+            <div><span class="text-gray-400">ဖုန်းနံပါတ်:</span> <strong class="text-white">${phone}</strong></div>
+            ${timeRow}
+            ${msgRow}
+          `;
+
+          const confirmModal = document.getElementById('confirm-modal');
+          confirmModal.classList.remove('hidden');
+          confirmModal.classList.add('flex');
+
+          this.reset();
+          setInquiryType(currentInquiryType);
+        } else {
+          showToast('ပေးပို့ရာတွင် အခက်အခဲရှိနေပါသည်။ 09-266480825 သို့ ဆက်သွယ်ပေးပါ။');
+        }
+      } catch (error) {
+        console.error('Formspree submission error:', error);
+        showToast('အင်တာနက်ချိတ်ဆက်မှု စစ်ဆေးပါ သို့မဟုတ် 09-266480825 သို့ ဆက်သွယ်ပါ။');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtnText.textContent = originalBtnText;
+      }
+    });
+
+    function closeConfirmModal() {
+      const confirmModal = document.getElementById('confirm-modal');
+      confirmModal.classList.add('hidden');
+      confirmModal.classList.remove('flex');
+    }
+
+    // 6. Copy Phone Number with fallback + Toast
+    function copyPhone() {
+      const phoneText = '09-266480825';
+      const tempInput = document.createElement('input');
+      tempInput.value = phoneText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('ဖုန်းနံပါတ် 09-266480825 ကို Copy ကူးပြီးပါပြီ');
+      } catch (err) {
+        showToast('Phone: 09-266480825');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = msg;
+
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      }, 10);
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 3500);
+    }
+
+    // 7. Mobile Navigation Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        iconOpen.classList.add('hidden');
+        iconClose.classList.remove('hidden');
+      } else {
+        closeMobileMenu();
+      }
+    });
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+    }
+
+    // Close modals when clicking outside content box
+    window.addEventListener('click', (e) => {
+      const syllabusModal = document.getElementById('syllabus-modal');
+      const confirmModal = document.getElementById('confirm-modal');
+      if (e.target === syllabusModal) closeSyllabusModal();
+      if (e.target === confirmModal) closeConfirmModal();
+    });
+
+    // 8. Subtle Hero Particle Network Canvas Animation
+    function initParticles() {
+      const canvas = document.getElementById('particle-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width, height, particles;
+
+      function resize() {
+        width = canvas.width = canvas.offsetWidth;
+        height = canvas.height = canvas.offsetHeight;
+        createParticles();
+      }
+
+      function createParticles() {
+        const count = Math.min(Math.floor(width / 28), 45);
+        particles = [];
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.45,
+            vy: (Math.random() - 0.5) * 0.45,
+            radius: Math.random() * 1.8 + 0.8,
+            color: i % 2 === 0 ? 'rgba(0, 240, 255, 0.55)' : 'rgba(242, 41, 107, 0.55)'
+          });
+        }
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (dist < 120) {
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(148, 163, 184, ${0.12 * (1 - dist / 120)})`;
+              ctx.lineWidth = 0.7;
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      animate();
+    }
+
+    // Initialize Page on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+      renderCourses('all');
+      setInquiryType('course');
+      initParticles();
+    });
+  </script>
+</body>
+</html>
